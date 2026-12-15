@@ -6,7 +6,8 @@
       "!!**/dist",
       "!!**/.astro",
       "!!**/node_modules",
-      "!!**/.vitest"
+      "!!**/.vitest",
+      "!!**/coverage"
     ]
   },
   "formatter": {

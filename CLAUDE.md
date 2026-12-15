@@ -30,6 +30,7 @@ Danny's UI library: plain HTML + CSS elements, multiple swappable themes, shown 
 
 - `npm run dev` / `npm run build` / `npm run preview`
 - `npm test`: vitest (logic + slop scan)
+- `npm run coverage`: the same with v8 line coverage over `src/**/*.ts`; CI fails below the floor in `vitest.config.ts`
 - `npm run check`: biome + tsc
 - `npm run shots -- [url] [outDir]`: every palette x scheme at desktop and phone (needs preview running)
 - `npm run og -- [url]`: re-render `public/og.png`, the link-preview card, from the live themes (needs preview running). Rerun after adding or recolouring a theme. Site URL for absolute links is `site` in `astro.config.mjs`.

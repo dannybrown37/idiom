@@ -18,6 +18,10 @@ describe("readTheme", () => {
   it("lets dark inherit what it doesn't set", () => {
     expect(readTheme(css).dark).toEqual({ "--bg": "#000", "--text": "#111" });
   });
+
+  it("reads no tokens from a file without a palette block", () => {
+    expect(readTheme(":root { --bg: #fff; }")).toEqual({ light: {}, dark: {} });
+  });
 });
 
 // WCAG 2.2 AA: 4.5:1 for text (1.4.3); 3:1 for focus rings and the borders
