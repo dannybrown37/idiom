@@ -1,8 +1,5 @@
 export type Shortcut =
-  | "next-palette"
-  | "previous-palette"
-  | "next-mode"
-  | "search";
+  "next-palette" | "previous-palette" | "next-mode" | "search";
 
 export interface KeyInput {
   key: string;
