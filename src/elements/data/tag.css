@@ -11,7 +11,8 @@
   font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
-  color: var(--tone);
+  /* Tones are tuned for plain paper; their own tint needs them a step darker. */
+  color: color-mix(in oklab, var(--tone), var(--text) 14%);
   background: color-mix(in oklab, var(--tone) 12%, var(--bg));
   border-radius: min(var(--radius-s), 4px);
 }
@@ -32,6 +33,6 @@
   content: "";
   width: 0.4rem;
   height: 0.4rem;
-  background: currentColor;
+  background: var(--tone);
   border-radius: 50%;
 }
