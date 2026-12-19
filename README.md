@@ -6,15 +6,15 @@ code and a copy button.
 
 ## Themes
 
-| Theme | Used on |
-|---|---|
-| Folio | [dannybrown.dev](https://dannybrown.dev) |
-| Patch | [deluge.quest](https://deluge.quest) |
-| Matinee | [hamilhamilhamil.com](https://hamilhamilhamil.com) |
-| Brick | [maadgoat.com](https://maadgoat.com) |
-| Ink | not yet |
-| Footlights | not yet |
-| Nib | Quire (local app; Ink with an amber marker) |
+| Theme      | Used on                                            |
+| ---------- | -------------------------------------------------- |
+| Folio      | [dannybrown.dev](https://dannybrown.dev)           |
+| Patch      | [deluge.quest](https://deluge.quest)               |
+| Matinee    | [hamilhamilhamil.com](https://hamilhamilhamil.com) |
+| Brick      | [maadgoat.com](https://maadgoat.com)               |
+| Ink        | not yet                                            |
+| Footlights | not yet                                            |
+| Nib        | Quire (local app; Ink with an amber marker)        |
 
 On the site, `T` / `Shift+T` cycles themes and `D` cycles light, dark and
 system.
