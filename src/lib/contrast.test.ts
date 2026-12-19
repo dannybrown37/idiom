@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contrastRatio, parseColour, toHex } from "./contrast";
+import { contrastRatio, parseColour, resolveColour, toHex } from "./contrast";
 
 describe("parseColour", () => {
   it.each<[string, string]>([
@@ -24,6 +24,26 @@ describe("parseColour", () => {
       expect(() => parseColour(input)).toThrow(input);
     },
   );
+});
+
+describe("resolveColour", () => {
+  const tokens = {
+    "--bg": "oklch(0.99 0.002 260)",
+    "--accent-ink": "oklch(0.55 0.15 250)",
+    "--pos": "oklch(0.52 0.12 150)",
+    "--tone": "var(--accent-ink)",
+  };
+
+  // The mixes are Chrome's own, as axe reported them for the tag element.
+  it.each<[string, string]>([
+    ["#fff", "#ffffff"],
+    ["var(--tone)", "#0f74c5"],
+    ["color-mix(in oklab, var(--tone) 12%, var(--bg))", "#e1ecf7"],
+    ["color-mix(in oklab, var(--pos) 12%, var(--bg))", "#e2ece5"],
+    ["color-mix(in oklab, var(--bg), var(--pos) 12%)", "#e2ece5"],
+  ])("resolves %s to %s", (value: string, hex: string) => {
+    expect(toHex(resolveColour(value, tokens))).toBe(hex);
+  });
 });
 
 describe("contrastRatio", () => {

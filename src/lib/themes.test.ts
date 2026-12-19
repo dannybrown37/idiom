@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { contrastRatio, parseColour } from "./contrast";
+import { contrastRatio, parseColour, resolveColour } from "./contrast";
 import { readTheme, type Scheme } from "./themes";
 
 describe("readTheme", () => {
@@ -51,17 +51,17 @@ const PAIRS: [fg: string, bg: string, min: number][] = [
 ];
 
 const THEMES = join(import.meta.dirname, "..", "themes");
-const cases = readdirSync(THEMES)
+const schemes = readdirSync(THEMES)
   .filter((file) => file.endsWith(".css"))
   .flatMap((file) => {
     const theme = readTheme(readFileSync(join(THEMES, file), "utf8"));
-    return (["light", "dark"] as Scheme[]).flatMap((scheme) =>
-      PAIRS.map(
-        ([fg, bg, min]) =>
-          [`${file} ${scheme}`, fg, bg, min, theme[scheme]] as const,
-      ),
+    return (["light", "dark"] as Scheme[]).map(
+      (scheme) => [`${file} ${scheme}`, theme[scheme]] as const,
     );
   });
+const cases = schemes.flatMap(([name, tokens]) =>
+  PAIRS.map(([fg, bg, min]) => [name, fg, bg, min, tokens] as const),
+);
 
 describe("theme contrast", () => {
   it.each(cases)("%s: %s on %s >= %d:1", (_, fg, bg, min, tokens) => {
@@ -70,5 +70,28 @@ describe("theme contrast", () => {
       parseColour(tokens[bg]),
     );
     expect(Number(ratio.toFixed(2))).toBeGreaterThanOrEqual(min);
+  });
+});
+
+describe("tag contrast", () => {
+  const css = readFileSync(
+    join(import.meta.dirname, "..", "elements", "data", "tag.css"),
+    "utf8",
+  );
+  const declared = (property: string): string =>
+    new RegExp(`^\\s*${property}:\\s*([^;]+);`, "m").exec(css)?.[1] ?? "";
+  const tones = [...css.matchAll(/--tone:\s*([^;]+);/g)].map((m) => m[1]);
+
+  it.each(
+    schemes.flatMap(([name, tokens]) =>
+      tones.map((tone) => [name, tone, tokens] as const),
+    ),
+  )("%s: %s text on its own tint", (_, tone, tokens) => {
+    const scope = { ...tokens, "--tone": tone };
+    const ratio = contrastRatio(
+      resolveColour(declared("color"), scope),
+      resolveColour(declared("background"), scope),
+    );
+    expect(Number(ratio.toFixed(2))).toBeGreaterThanOrEqual(TEXT);
   });
 });
