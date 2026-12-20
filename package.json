@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
+    "lighthouse": "npm run build && node scripts/lighthouse.ts dist",
     "shots": "node scripts/shots.mjs",
     "og": "node scripts/og.mjs",
     "check": "biome check . && astro sync && tsc --noEmit"

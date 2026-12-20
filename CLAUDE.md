@@ -32,5 +32,6 @@ Danny's UI library: plain HTML + CSS elements, multiple swappable themes, shown 
 - `npm test`: vitest (logic + slop scan)
 - `npm run coverage`: the same with v8 line coverage over `src/**/*.ts`; CI fails below the floor in `vitest.config.ts`
 - `npm run check`: biome + tsc
+- `npm run lighthouse`: build, then `scripts/lighthouse.ts dist`: median of 3 mobile Lighthouse runs after a warm-up; `.github/workflows/lighthouse.yml` fails a PR under 95 in performance, accessibility or best practices. Same script as tarn's: keep them in step.
 - `npm run shots -- [url] [outDir]`: every palette x scheme at desktop and phone (needs preview running)
 - `npm run og -- [url]`: re-render `public/og.png`, the link-preview card, from the live themes (needs preview running). Rerun after adding or recolouring a theme. Site URL for absolute links is `site` in `astro.config.mjs`.
