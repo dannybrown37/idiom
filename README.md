@@ -29,6 +29,7 @@ npm run dev       # http://localhost:4321
 npm test          # vitest: logic, element rules, slop scan, font licences
 npm run check     # biome + tsc
 npm run build
+npm run lighthouse # build, then fail under 95 (performance, accessibility, best practices)
 npm run shots     # screenshots of every theme (needs `npm run preview` running)
 npm run og        # re-render public/og.png, the link preview (same)
 ```
