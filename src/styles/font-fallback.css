@@ -1,0 +1,34 @@
+/* Arial at Inter Tight's size, until the real file lands: text neither re-wraps nor grows then.
+   Here and not in the theme files, because other sites copy those as they are. */
+@font-face {
+  font-family: "Inter Tight Fallback";
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 96.5%;
+  ascent-override: 100.4%;
+  descent-override: 25%;
+}
+@font-face {
+  font-family: "Inter Tight Fallback";
+  font-weight: 600 900;
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  size-adjust: 100.8%;
+  ascent-override: 96.1%;
+  descent-override: 23.9%;
+}
+
+[data-palette="folio"],
+[data-palette="graphite"],
+[data-palette="ink"],
+[data-palette="midnight"],
+[data-palette="nib"] {
+  --font-body: "Inter Tight", "Inter Tight Fallback", ui-sans-serif, sans-serif;
+}
+[data-palette="graphite"],
+[data-palette="ink"],
+[data-palette="midnight"],
+[data-palette="nib"] {
+  --font-display:
+    "Inter Tight", "Inter Tight Fallback", ui-sans-serif, sans-serif;
+}

@@ -11,6 +11,7 @@ Danny's UI library: plain HTML + CSS elements, multiple swappable themes, shown 
   - `folio` (dannybrown.dev), `patch` (deluge.quest), `matinee` (hamilhamilhamil.com), `brick` (maadgoat.com) mirror those sites' own tokens. Each file's header lists which values are exact and which are derived; keep them in sync with the source repos.
   - Optional button tokens `--control-weight`, `--control-case`, `--control-tracking` default to Button's own values; only Brick sets them.
 - `public/fonts/`: self-hosted woff2, all SIL OFL. Every family needs its licence in `public/fonts/licenses/` (the OFL requires it to travel with the font files).
+- `src/styles/font-fallback.css`: Arial sized to match Inter Tight, shown until the font file lands. A new theme that uses Inter Tight gets added there, not in its theme file (other sites copy those). `Layout.astro` preloads the default theme's body font. `src/lib/fonts.test.ts` checks both.
 - `src/elements/<category>/<slug>.html|.css|.js`: one element (`.js` optional, plain browser JS using document-level event delegation); register in `src/elements/index.ts`. List elements it builds on in `requires` (ids like `"buttons/button"`); the card's copy button bundles their CSS/JS first.
 - `src/lib/`: tested logic (theme settings, keyboard shortcuts, catalog assembly + copy snippets, slop lint)
 - Theme switching: swatch radios in the top bar; `T` / `Shift+T` / `D` shortcuts, ignored in text fields and switchable off in the top bar's keyboard popover, which also lists them (WCAG 2.1.4).
