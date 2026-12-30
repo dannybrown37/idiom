@@ -19,7 +19,7 @@
     "check": "biome check . && astro sync && tsc --noEmit"
   },
   "dependencies": {
-    "astro": "7.5.2"
+    "astro": "7.5.3"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
